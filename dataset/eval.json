@@ -1,0 +1,12 @@
+[
+  {"id":"eval-fox-01","title":"Red foxes near the woodland edge","body":"A red fox searches for food at the edge of an old forest.","correct_image_id":"fox-01"},
+  {"id":"eval-fox-02","title":"Vulpes vulpes in winter","body":"The wild fox species known as Vulpes vulpes moves through a snowy field.","correct_image_id":"fox-02"},
+  {"id":"eval-wolf-01","title":"Gray wolf pack behavior","body":"Gray wolves travel together through a mountain forest.","correct_image_id":"wolf-01"},
+  {"id":"eval-wolf-02","title":"Canis lupus at dusk","body":"A wild wolf, Canis lupus, listens from the edge of a clearing.","correct_image_id":"wolf-02"},
+  {"id":"eval-dog-01","title":"Domestic dogs at play","body":"A pet dog runs across a grassy park to fetch a ball.","correct_image_id":"dog-01"},
+  {"id":"eval-dog-02","title":"Companion dog care","body":"The family dog waits patiently beside its owner outdoors.","correct_image_id":"dog-02"},
+  {"id":"eval-bear-01","title":"Brown bear fishing","body":"A brown bear searches for salmon in a cold river.","correct_image_id":"bear-01"},
+  {"id":"eval-bear-02","title":"Ursus arctos habitat","body":"The brown bear, Ursus arctos, walks through a forest habitat.","correct_image_id":"bear-02"},
+  {"id":"eval-deer-01","title":"Red deer in a meadow","body":"A red deer stag grazes in an open meadow at sunrise.","correct_image_id":"deer-01"},
+  {"id":"eval-deer-02","title":"Deer migration","body":"A doe and young deer move through a quiet woodland.","correct_image_id":"deer-02"}
+]

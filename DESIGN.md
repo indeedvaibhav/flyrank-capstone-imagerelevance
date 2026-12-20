@@ -13,10 +13,10 @@ Build a small API that describes a licensed image library, semantically ranks th
 - `AIUsage`: call ID, operation, model, input/output token estimate, estimated cost, success/failure, and timestamp. Every AI call writes a row, including failed/retried calls.
 
 ## API surface
-- `POST /admin/images/ingest` — register image paths from the committed corpus manifest.
+- `POST /admin/ingest` — register image paths from the downloaded corpus manifest.
 - `POST /admin/jobs/images` — enqueue or resume the batch tag-and-embed job; idempotent by image/model version.
 - `GET /admin/jobs/{id}` — progress, retries, errors, and accumulated usage/cost.
-- `GET /images` and `GET /images/{id}` — browse image records and validated metadata.
+- `GET /admin/images` — browse image records and validated metadata.
 - `POST /posts` — validate and persist article, then embed its text.
 - `GET /posts/{id}/images?limit=5` — rank candidates and return either guarded suggestions or `no_confident_match` with reasons.
 - `POST /posts/{post_id}/images/{image_id}/review` — idempotent approve/reject with a note.
@@ -25,7 +25,7 @@ Build a small API that describes a licensed image library, semantically ranks th
 - `GET /health` — readiness and configured model mode without exposing secrets.
 
 ## Layer sketch
-`HTTP (FastAPI + Pydantic)` → `services (ingest, tag, embed, rank, guard, review, eval)` → `repositories / SQLAlchemy + Alembic` → SQLite for the reproducible small corpus and JSON vectors; exact cosine scan is acceptable at this scale. A durable job table and worker execute batches outside requests, with retries, progress, terminal alerts, and AI usage rows. Provider adapters isolate Gemini Flash calls; responses are parsed and schema-validated before persistence. Keys remain in `.env` only. A free local Ollama adapter is an alternative if the user has it installed.
+`HTTP (FastAPI + Pydantic)` → `services (ingest, tag, embed, rank, guard, review, eval)` → `SQLAlchemy + Alembic` → SQLite for the small corpus and JSON vectors; exact cosine scan is acceptable at this scale. A persisted job table and FastAPI background task execute batches with retries, progress, terminal flags, and AI usage rows. The provider adapter uses local Ollama; no API keys are required. Responses are parsed and schema-validated before persistence.
 
 ## Guard and evaluation plan
 Tune `MIN_SIMILARITY` and `MIN_CONFIDENCE` on at least 10 labeled posts, not by intuition. A suggestion must clear both thresholds and pass the subject/category compatibility rule. Fox/wolf are distinct subjects despite shared `animal` category: exact incompatible subject evidence rejects with a readable explanation. Unknown or contradictory output is review-needed/rejected, never silently accepted. Report top-1 precision and false-accepts, with fox/wolf as a named acceptance case.

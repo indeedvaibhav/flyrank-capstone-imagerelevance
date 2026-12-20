@@ -1,0 +1,1 @@
+"""AI image relevance capstone."""
